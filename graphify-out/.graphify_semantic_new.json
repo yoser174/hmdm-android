@@ -1,0 +1,258 @@
+{
+  "nodes": [
+    {
+      "id": "readme_headwind_mdm",
+      "label": "Headwind MDM",
+      "file_type": "concept",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_dpm_set_device_owner",
+      "label": "dpm set-device-owner",
+      "file_type": "concept",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "en_us_full_description_group_based_policy_management",
+      "label": "Group-based policy management",
+      "file_type": "concept",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\fastlane\\metadata\\android\\en-US\\full_description.txt",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_background",
+      "label": "background.png",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\background.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_banner",
+      "label": "Banner Image",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\banner.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_dialer",
+      "label": "Dialer Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\dialer.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_ic_location_service_icon",
+      "label": "Location Service Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\ic_location_service.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_ic_mqtt_service_icon",
+      "label": "MQTT Service Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\ic_mqtt_service.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_localfolder",
+      "label": "Local Folder Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\localfolder.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_locallink_document_icon",
+      "label": "Document Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\locallink.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_settings_icon",
+      "label": "Settings Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\settings.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "drawable_weblink",
+      "label": "Weblink Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\drawable\\weblink.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_hdpi_ic_launcher",
+      "label": "ic_launcher.png",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-hdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_mdpi_ic_launcher",
+      "label": "App Launcher Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_mdpi_mdm_administrator",
+      "label": "MDM Administrator Concept",
+      "file_type": "concept",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_mdpi_managed_devices",
+      "label": "Managed Devices Concept",
+      "file_type": "concept",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_xhdpi_ic_launcher",
+      "label": "ic_launcher.png",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-xhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_xxhdpi_ic_launcher_app_icon",
+      "label": "App Launcher Icon",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-xxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "mipmap_xxxhdpi_ic_launcher_image",
+      "label": "ic_launcher.png",
+      "file_type": "image",
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-xxxhdpi\\ic_launcher.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "readme_headwind_mdm",
+      "target": "readme_dpm_set_device_owner",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "en_us_full_description_group_based_policy_management",
+      "target": "readme_headwind_mdm",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\fastlane\\metadata\\android\\en-US\\full_description.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mipmap_mdpi_ic_launcher",
+      "target": "mipmap_mdpi_mdm_administrator",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "mipmap_mdpi_ic_launcher",
+      "target": "mipmap_mdpi_managed_devices",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\Docs\\GitHub\\hmdm-android\\app\\src\\main\\res\\mipmap-mdpi\\ic_launcher.png",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 120,
+  "output_tokens": 300
+}
