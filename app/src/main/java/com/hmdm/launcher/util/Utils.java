@@ -80,192 +80,24 @@ public class Utils {
         return BuildConfig.FLAVOR == null || BuildConfig.FLAVOR.equals("") ? "opensource" : BuildConfig.FLAVOR;
     }
 
-    // Automatically grant permission to get phone state (for IMEI and serial)
     @TargetApi(Build.VERSION_CODES.M)
     public static boolean autoGrantPhonePermission(Context context) {
-        try {
-            DevicePolicyManager devicePolicyManager = (DevicePolicyManager) context.getSystemService(
-                    Context.DEVICE_POLICY_SERVICE);
-            ComponentName adminComponentName = LegacyUtils.getAdminComponentName(context);
-
-            if (devicePolicyManager.getPermissionGrantState(adminComponentName,
-                    context.getPackageName(), Manifest.permission.READ_PHONE_STATE) != DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
-                boolean success = devicePolicyManager.setPermissionGrantState(adminComponentName,
-                        context.getPackageName(), Manifest.permission.READ_PHONE_STATE, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED);
-                if (!success) {
-                    return false;
-                }
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (devicePolicyManager.getPermissionGrantState(adminComponentName,
-                        context.getPackageName(), Manifest.permission.READ_PHONE_NUMBERS) != DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
-                    boolean success = devicePolicyManager.setPermissionGrantState(adminComponentName,
-                            context.getPackageName(), Manifest.permission.READ_PHONE_NUMBERS, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED);
-                    if (!success) {
-                        return false;
-                    }
-                }
-                // This permission is dangerous and causes blocking by Play Protect in some countries.
-                //     In fact, this permission is currently never used by Headwind MDM.
-//                if (devicePolicyManager.getPermissionGrantState(adminComponentName,
-//                        context.getPackageName(), Manifest.permission.READ_SMS) != DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED) {
-//                    boolean success = devicePolicyManager.setPermissionGrantState(adminComponentName,
-//                            context.getPackageName(), Manifest.permission.READ_SMS, DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED);
-//                    if (!success) {
-//                        return false;
-//                    }
-//                }
-            }
-        } catch (NoSuchMethodError e) {
-            // This exception is raised on Android 5.1
-            e.printStackTrace();
-            return false;
-        } catch (/* SecurityException */ Exception e) {
-            // No active admin ComponentInfo (not sure why could that happen)
-            e.printStackTrace();
-            return false;
-        }
-        Log.i(Const.LOG_TAG, "READ_PHONE_STATE automatically granted");
-        return true;
+        return PermissionUtils.autoGrantPhonePermission(context);
     }
 
-    // Automatically get dangerous permissions
-    // Notice: default (null) app permission strategy is "Grant all"
     @TargetApi(Build.VERSION_CODES.M)
     public static boolean autoGrantRequestedPermissions(Context context, String packageName,
                                                         @Nullable String appPermissionStrategy,
                                                         boolean forceSdCardPermissions) {
-        int locationPermissionState = DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED;
-        int otherPermissionsState = DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED;
-
-        // Determine the app permission strategy
-        if (ServerConfig.APP_PERMISSIONS_ASK_LOCATION.equals(appPermissionStrategy)) {
-            locationPermissionState = DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT;
-        } else if (ServerConfig.APP_PERMISSIONS_DENY_LOCATION.equals(appPermissionStrategy)) {
-            locationPermissionState = DevicePolicyManager.PERMISSION_GRANT_STATE_DENIED;
-        } else if (ServerConfig.APP_PERMISSIONS_ASK_ALL.equals(appPermissionStrategy)) {
-            locationPermissionState = DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT;
-            if (!packageName.equals(context.getPackageName())) {
-                otherPermissionsState = DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT;
-            }
-        }
-
-        DevicePolicyManager devicePolicyManager = (DevicePolicyManager) context.getSystemService(
-                Context.DEVICE_POLICY_SERVICE);
-        ComponentName adminComponentName = LegacyUtils.getAdminComponentName(context);
-
-        try {
-            List<String> permissions = getRuntimePermissions(context.getPackageManager(), packageName);
-
-            // Some devices do not include SD card permissions in the list of runtime permissions
-            // So the files could not be read or written.
-            // Here we add SD card permissions manually (device owner can grant them!)
-            // This is done for the Headwind MDM launcher only
-            if (forceSdCardPermissions) {
-                boolean hasReadExtStorage = false;
-                boolean hasWriteExtStorage = false;
-                for (String s : permissions) {
-                    if (s.equals(Manifest.permission.READ_EXTERNAL_STORAGE)) {
-                        hasReadExtStorage = true;
-                    }
-                    if (s.equals(Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
-                        hasWriteExtStorage = true;
-                    }
-                }
-                if (!hasReadExtStorage) {
-                    permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE);
-                }
-                if (!hasWriteExtStorage) {
-                    permissions.add(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-                }
-            }
-
-            for (String permission : permissions) {
-                int permissionState = isLocationPermission(permission) ? locationPermissionState : otherPermissionsState;
-                if (devicePolicyManager.getPermissionGrantState(adminComponentName,
-                        packageName, permission) != permissionState) {
-                    boolean success = devicePolicyManager.setPermissionGrantState(adminComponentName,
-                            packageName, permission, permissionState);
-                    if (!success) {
-                        Log.w(Const.LOG_TAG, "Failed to grant permission " + permission);
-                        return false;
-                    } else {
-                        Log.d(Const.LOG_TAG, "Permission " + permission + " granted to package " + packageName);
-                    }
-                }
-            }
-        } catch (NoSuchMethodError e) {
-            // This exception is raised on Android 5.1
-            e.printStackTrace();
-            return false;
-        } catch (/* SecurityException */ Exception e) {
-            // No active admin ComponentInfo (not sure why could that happen)
-            e.printStackTrace();
-            return false;
-        }
-        Log.i(Const.LOG_TAG, "Permissions automatically granted");
-        return true;
+        return PermissionUtils.autoGrantRequestedPermissions(context, packageName, appPermissionStrategy, forceSdCardPermissions);
     }
 
     public static boolean isLocationPermission(String permission) {
-        return Manifest.permission.ACCESS_COARSE_LOCATION.equals(permission) ||
-               Manifest.permission.ACCESS_FINE_LOCATION.equals(permission) ||
-               Manifest.permission.ACCESS_BACKGROUND_LOCATION.equals(permission);
-    }
-
-    private static List<String> getRuntimePermissions(PackageManager packageManager, String packageName) {
-        List<String> permissions = new ArrayList<>();
-        PackageInfo packageInfo;
-        try {
-            packageInfo =
-                    packageManager.getPackageInfo(packageName, PackageManager.GET_PERMISSIONS);
-        } catch (PackageManager.NameNotFoundException e) {
-            return permissions;
-        }
-
-        boolean manageStorage = false;
-        if (packageInfo != null && packageInfo.requestedPermissions != null) {
-            for (String requestedPerm : packageInfo.requestedPermissions) {
-                if (requestedPerm.equals(Manifest.permission.MANAGE_EXTERNAL_STORAGE)) {
-                    manageStorage = true;
-                }
-                if (isRuntimePermission(packageManager, requestedPerm)) {
-                    permissions.add(requestedPerm);
-                }
-            }
-            // There's a bug in Android 11+: MANAGE_EXTERNAL_STORAGE can't be automatically granted
-            // but if Headwind MDM is granting WRITE_EXTERNAL_STORAGE, then the app can't request
-            // MANAGE_EXTERNAL_STORAGE, it's locked!
-            // So the workaround is do not request WRITE_EXTERNAL_STORAGE in this case
-            if (manageStorage && Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                permissions.removeIf(s -> (s.equals(Manifest.permission.WRITE_EXTERNAL_STORAGE) ||
-                        s.equals(Manifest.permission.READ_EXTERNAL_STORAGE)));
-            }
-        }
-        return permissions;
-    }
-
-    private static boolean isRuntimePermission(PackageManager packageManager, String permission) {
-        try {
-            PermissionInfo pInfo = packageManager.getPermissionInfo(permission, 0);
-            if (pInfo != null) {
-                if ((pInfo.protectionLevel & PermissionInfo.PROTECTION_MASK_BASE)
-                        == PermissionInfo.PROTECTION_DANGEROUS) {
-                    return true;
-                }
-            }
-        } catch (PackageManager.NameNotFoundException e) {
-        }
-        return false;
+        return PermissionUtils.isLocationPermission(permission);
     }
 
     public static int OverlayWindowType() {
-        // https://stackoverflow.com/questions/45867533/system-alert-window-permission-on-api-26-not-working-as-expected-permission-den
-        if (  Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ) {
-            return WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
-        } else {
-            return WindowManager.LayoutParams.TYPE_SYSTEM_ERROR;
-        }
+        return PermissionUtils.OverlayWindowType();
     }
 
     public static boolean isLightColor(int color) {
@@ -346,24 +178,11 @@ public class Utils {
     }
 
     public static boolean canInstallPackages(Context context) {
-        if (BuildConfig.SYSTEM_PRIVILEGES) {
-            return true;
-        }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            // Global setting works for Android 7 and below
-            try {
-                return Settings.Secure.getInt(context.getContentResolver(), Settings.Secure.INSTALL_NON_MARKET_APPS) == 1;
-            } catch (Settings.SettingNotFoundException e) {
-                return true;
-            }
-        } else {
-            return context.getPackageManager().canRequestPackageInstalls();
-        }
+        return PermissionUtils.canInstallPackages(context);
     }
 
     public static boolean canDrawOverlays(Context context) {
-        return Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
-                Settings.canDrawOverlays(context);
+        return PermissionUtils.canDrawOverlays(context);
     }
 
     public static boolean checkAdminMode(Context context) {
@@ -1013,76 +832,16 @@ public class Utils {
         }
     }
 
-    /**
-     * Load file content to String
-     */
     public static String loadFileAsString(String filePath) throws java.io.IOException {
-        StringBuffer fileData = new StringBuffer();
-        BufferedReader reader = new BufferedReader(new FileReader(filePath));
-        char[] buf = new char[1024];
-        int numRead = 0;
-        while((numRead = reader.read(buf)) != -1){
-            String readData = String.valueOf(buf, 0, numRead);
-            fileData.append(readData);
-        }
-        reader.close();
-        return fileData.toString();
+        return FileUtils.loadFileAsString(filePath);
     }
 
-
-    /**
-     * Load input stream as String
-     */
     public static String loadStreamAsString(InputStreamReader inputStreamReader) {
-        BufferedReader reader = null;
-        try {
-            reader = new BufferedReader(inputStreamReader);
-            StringBuilder sb = new StringBuilder();
-            String s;
-            while ((s = reader.readLine()) != null) {
-                sb.append(s + "\n");
-            }
-            return sb.toString();
-        } catch (IOException e) {
-            e.printStackTrace();
-            return null;
-        } finally {
-            if (reader != null) {
-                try {
-                    reader.close();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-
+        return FileUtils.loadStreamAsString(inputStreamReader);
     }
 
-    /**
-     * Write String to file
-     */
     public static boolean writeStringToFile(String fileName, String fileContent, boolean overwrite) {
-        try {
-            File file = new File(fileName);
-            if (file.exists()) {
-                if (overwrite) {
-                    file.delete();
-                } else {
-                    return false;
-                }
-            }
-
-            file.createNewFile();
-            FileOutputStream fos = new FileOutputStream(file);
-            OutputStreamWriter writer = new OutputStreamWriter(fos);
-            writer.append(fileContent);
-            writer.close();
-            fos.close();
-            return true;
-        } catch (Exception e) {
-            return false;
-        }
-
+        return FileUtils.writeStringToFile(fileName, fileContent, overwrite);
     }
 
     /**
